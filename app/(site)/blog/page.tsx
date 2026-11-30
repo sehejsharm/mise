@@ -59,7 +59,7 @@ export default async function BlogIndex() {
         ) : null}
         {featured ? (
           <article className="group relative grid overflow-hidden rounded-[1.6rem] border border-line bg-surface/60 lg:grid-cols-[1.2fr_1fr]">
-            <div className="aspect-[16/9] lg:aspect-auto">
+            <div className="aspect-[16/9] lg:self-center">
               <PostCover post={featured} large />
             </div>
             <div className="flex flex-col justify-center p-7 sm:p-10">
