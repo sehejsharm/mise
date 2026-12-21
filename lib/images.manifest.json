@@ -47,6 +47,14 @@
     "src": "/images/advisors/sanchita-ralhan-advisory-board-mise-1200.webp",
     "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JQBdgBArqsa1SeWcsk4sAAP7Gr1nnQlzqVCw52xPwDF0nXKG8DMlG0r1v2EZU/7tOFAH6VxmdDAHTZvyjZrZIjmt2J9scRr/TlXs0T0wtqLh22wKh9VMlKI+ilDFAqCiuGYLvfG4OAY/N4gAAAA=="
   },
+  "advisors/chandana-paul": {
+    "width": 1003,
+    "height": 1254,
+    "avif": "/images/advisors/dr-chandana-paul-advisory-board-mise-400.avif 400w, /images/advisors/dr-chandana-paul-advisory-board-mise-800.avif 800w, /images/advisors/dr-chandana-paul-advisory-board-mise-1003.avif 1003w",
+    "webp": "/images/advisors/dr-chandana-paul-advisory-board-mise-400.webp 400w, /images/advisors/dr-chandana-paul-advisory-board-mise-800.webp 800w, /images/advisors/dr-chandana-paul-advisory-board-mise-1003.webp 1003w",
+    "src": "/images/advisors/dr-chandana-paul-advisory-board-mise-1003.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JZABTAASoQSqsBSOK7WSagAD+4HB6bstclZpnwnJuz2vYXcl2hf78OLWkl0yz4Jl+sRKNrS8MR2OWVyPySMPwclpySVTrIeeZiLJhGBNFek7NVSNf+Igfb0oV2v2PIj5fGy42/gl+/nsS9/Gkbzp/qP2F0s6EmAxkAAAA"
+  },
   "product/staff-today": {
     "width": 812,
     "height": 1364,

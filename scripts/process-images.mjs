@@ -35,6 +35,7 @@ const CROPS = {
   // The supplied file has black letterbox bars top and bottom; stay inside them.
   "renu-mehra": { left: 109, top: 14, width: 683, height: 854 },
   "sanchita-ralhan": { left: 160, top: 300, width: 2400, height: 3000 },
+  "chandana-paul": { left: 126, top: 0, width: 1003, height: 1254 },
 };
 
 const PEOPLE = [
@@ -44,6 +45,7 @@ const PEOPLE = [
   { group: "advisors", slug: "parul-sharma", seo: "parul-sharma-advisory-board-mise" },
   { group: "advisors", slug: "renu-mehra", seo: "renu-mehra-advisory-board-mise" },
   { group: "advisors", slug: "sanchita-ralhan", seo: "sanchita-ralhan-advisory-board-mise" },
+  { group: "advisors", slug: "chandana-paul", seo: "dr-chandana-paul-advisory-board-mise" },
 ];
 
 /**
