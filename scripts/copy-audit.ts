@@ -43,6 +43,8 @@ const DEPTS: [string, RegExp][] = [
   ["Security", /\bsecurity\b|\bfire[- ]exit\b/gi],
   ["Spa", /\bspa\b/gi],
 ];
+/** Keyword landing pages (content/landing-pages.ts): their keywords name housekeeping and SOP software by design. */
+const LANDING_PATHS = [...fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), "..", "content", "landing-pages.ts"), "utf8").matchAll(/^    slug: "([^"]+)",$/gm)].map((m) => `/${m[1]}`);
 const HOUSEKEEPING_PAGES = [/^\/$/, /^\/about$/, /^\/platform$/, /^\/solutions\/housekeeping$/, /^\/blog\/[^/]*housekeeping[^/]*$/];
 const VOCAB = [/\bLMS\b/, /\bcourses?\b/i, /\bmodules?\b/i, /\blearners?\b/i, /\btraining platforms?\b/i];
 const VOCAB_ALLOWED_PHRASES = [/\bnot an LMS\b/gi, /\bwithout acting as an LMS\b/gi, /\bnot a learning management system\b/gi];
@@ -104,7 +106,7 @@ for (const { url, html } of pages) {
   const problems: string[] = [];
 
   // 1. housekeeping in title / H1 / meta description.
-  if (!HOUSEKEEPING_PAGES.some((re) => re.test(url))) {
+  if (!HOUSEKEEPING_PAGES.some((re) => re.test(url)) && !LANDING_PATHS.includes(url)) {
     for (const [where, value] of [
       ["title", title],
       ["H1", h1],
@@ -158,7 +160,7 @@ for (const { url, html } of pages) {
   // 6. SOP product naming. Mise is the service execution platform; it runs SOPs, it is not SOP software.
   const ld = doc.querySelectorAll('script[type="application/ld+json"]').map((n) => n.text).join(" ");
   const sopName = `${text} ${title} ${desc} ${ld}`.match(SOP_PRODUCT);
-  if (sopName) problems.push(`SOP product naming "${sopName[0]}"`);
+  if (sopName && !LANDING_PATHS.includes(url)) problems.push(`SOP product naming "${sopName[0]}"`);
   const sops = count(text, /\bSOPs?\b/g);
   sopTotal += sops;
 

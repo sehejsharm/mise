@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/content/site";
+import { landingPages } from "@/content/landing-pages";
 import { getAllPosts, getAuthors, getCategories } from "@/lib/blog";
 import { staticRoutes } from "@/lib/routes";
 
@@ -42,6 +43,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...hints(r.path, r.group),
       alternates: { languages: { en: absoluteUrl(r.path), "en-IN": absoluteUrl(r.path) } },
     }));
+
+  // Keyword landing pages: listed here only, never linked from the site.
+  for (const p of landingPages) {
+    entries.push({
+      url: absoluteUrl(`/${p.slug}`),
+      lastModified: new Date("2026-12-21T00:00:00Z"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+      alternates: { languages: { en: absoluteUrl(`/${p.slug}`), "en-IN": absoluteUrl(`/${p.slug}`) } },
+    });
+  }
 
   const [posts, categories, authors] = await Promise.all([getAllPosts(), getCategories(), getAuthors()]);
   // Drafts are listed only on preview builds (getAllPosts already hides them on production).
