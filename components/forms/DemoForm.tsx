@@ -6,6 +6,7 @@
  */
 import { AnimatePresence, LazyMotion, m } from "framer-motion";
 import { useState } from "react";
+import Link from "next/link";
 import { Field, inputClass } from "@/components/forms/Field";
 import BookingEmbed from "@/components/forms/BookingEmbed";
 import { Icon } from "@/components/ui/Icon";
@@ -178,7 +179,7 @@ export default function DemoForm({ bookingUrl }: { bookingUrl?: string }) {
               <Icon name="arrowRight" size={17} />
             </button>
             <p className="text-center text-[0.82rem] text-faint">
-              We use your details only to arrange the demo. See our <a href="/privacy" className="underline underline-offset-4">privacy policy</a>.
+              We use your details only to arrange the demo. See our <Link href="/privacy" className="underline underline-offset-4">privacy policy</Link>.
             </p>
           </m.form>
         )}
