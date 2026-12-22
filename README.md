@@ -88,7 +88,7 @@ Every key, with its purpose, is in [`.env.example`](.env.example). The ones that
 - **Editing the blog:** `/keystatic` isn't part of this build. Run it locally (`pnpm dev`) or edit `content/` on GitHub.
 - **Try it locally:** `pnpm build:cloudflare`, then `pnpm preview:cloudflare`.
 
-Files named `*.server.ts` or `*.server.tsx` need a server and are left out of the Cloudflare build.
+`app/api` and `app/keystatic` need a server, so the Cloudflare build sets them aside while it runs and puts them back afterwards.
 
 ## Deploying to Vercel
 

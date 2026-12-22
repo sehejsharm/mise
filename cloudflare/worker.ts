@@ -2,7 +2,7 @@
  * The only code Cloudflare runs for misehotel.com. Every page is a plain file
  * served for free; this handles the lead forms, with the same code as before.
  */
-import { POST } from "../app/api/lead/route.server";
+import { POST } from "../app/api/lead/route";
 
 type Env = { ASSETS: { fetch(request: Request): Promise<Response> } };
 

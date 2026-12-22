@@ -13,7 +13,21 @@ const root = path.resolve(import.meta.dirname, "..");
 const live = (process.env.WORKERS_CI_BRANCH ?? "main") === "main";
 const env = { ...process.env, STATIC_EXPORT: "1", VERCEL_ENV: live ? "production" : "preview" };
 fs.rmSync(path.join(root, "out"), { recursive: true, force: true });
-execFileSync("pnpm", ["build"], { cwd: root, env, stdio: "inherit" });
+
+// These need a server, which a plain-file build can't include. They are put back even if the build fails.
+const aside = path.join(root, ".cloudflare-aside");
+if (fs.existsSync(aside)) throw new Error("An earlier build was cut off. Move what's in .cloudflare-aside back where it belongs, then try again");
+const SERVER_ONLY = ["app/api", "app/keystatic", "cloudflare/worker.ts"];
+const asidePath = (file) => path.join(aside, path.basename(file));
+process.on("SIGINT", () => {}); // Ctrl-C stops the build below; this script then tidies up
+fs.mkdirSync(aside);
+try {
+  for (const file of SERVER_ONLY) fs.renameSync(path.join(root, file), asidePath(file));
+  execFileSync("pnpm", ["build"], { cwd: root, env, stdio: "inherit" });
+} finally {
+  for (const file of SERVER_ONLY) if (fs.existsSync(asidePath(file))) fs.renameSync(asidePath(file), path.join(root, file));
+  fs.rmdirSync(aside);
+}
 
 const { redirects, headers } = JSON.parse(fs.readFileSync(path.join(root, ".next/routes-manifest.json"), "utf8"));
 

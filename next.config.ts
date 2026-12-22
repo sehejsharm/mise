@@ -5,8 +5,8 @@ const isDev = process.env.NODE_ENV !== "production";
 
 /**
  * STATIC_EXPORT=1 builds the site as plain files for Cloudflare (see
- * cloudflare/). Routes that need a server are named *.server.ts(x), so that
- * build leaves them out; the lead form runs in cloudflare/worker.ts instead.
+ * cloudflare/). cloudflare/build.mjs leaves out the routes that need a
+ * server; the lead form runs in cloudflare/worker.ts instead.
  */
 const isExport = process.env.STATIC_EXPORT === "1";
 
@@ -84,7 +84,6 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   trailingSlash: false,
   output: isExport ? "export" : undefined,
-  pageExtensions: isExport ? ["ts", "tsx"] : ["server.ts", "server.tsx", "ts", "tsx"],
   images: {
     unoptimized: isExport,
     formats: ["image/avif", "image/webp"],
