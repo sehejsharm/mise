@@ -4,6 +4,13 @@ import bundleAnalyzer from "@next/bundle-analyzer";
 const isDev = process.env.NODE_ENV !== "production";
 
 /**
+ * STATIC_EXPORT=1 builds the site as plain files for Cloudflare (see
+ * cloudflare/). Routes that need a server are named *.server.ts(x), so that
+ * build leaves them out; the lead form runs in cloudflare/worker.ts instead.
+ */
+const isExport = process.env.STATIC_EXPORT === "1";
+
+/**
  * Origins the demo page may frame. Cal.com and Calendly are allowed by
  * default; a self-hosted scheduler is picked up from NEXT_PUBLIC_BOOKING_URL.
  */
@@ -76,7 +83,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   trailingSlash: false,
+  output: isExport ? "export" : undefined,
+  pageExtensions: isExport ? ["ts", "tsx"] : ["server.ts", "server.tsx", "ts", "tsx"],
   images: {
+    unoptimized: isExport,
     formats: ["image/avif", "image/webp"],
     deviceSizes: [390, 640, 828, 1080, 1280, 1600, 1920],
   },

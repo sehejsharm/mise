@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "misehotel",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Pages are plain files; only addresses with no file reach the Worker.
+  "assets": { "directory": "out", "binding": "ASSETS", "html_handling": "drop-trailing-slash", "not_found_handling": "404-page" },
+  "vars": {
+    "DEMO_INBOX_EMAIL": "hello@misehotel.com",
+    "RESEND_FROM_EMAIL": "Mise website <website@misehotel.com>"
+  },
+  // RESEND_API_KEY is a secret, set in the Cloudflare dashboard, never here.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

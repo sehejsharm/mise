@@ -77,6 +77,19 @@ Every key, with its purpose, is in [`.env.example`](.env.example). The ones that
 
 `NEXT_PUBLIC_*` values are baked in at build time, so redeploy after changing them.
 
+## Deploying to Cloudflare
+
+`pnpm build:cloudflare` builds the site as plain files in `out/`, which Cloudflare Workers serves free. Redirects and security headers still come from `next.config.ts`; `cloudflare/build.mjs` converts them. The demo, contact and newsletter forms run in `cloudflare/worker.ts` with the same code as before.
+
+- **Cloudflare build settings:** build command `pnpm build:cloudflare`, deploy command `pnpm exec wrangler deploy`, production branch `main`.
+- **Build variables:** the `NEXT_PUBLIC_*` keys above, plus `INDEXNOW_KEY` once the domain points at Cloudflare.
+- **Secret:** `RESEND_API_KEY`, added to the Worker as a secret. Without it the forms answer with the contact email.
+- **www:** a Cloudflare redirect rule sends `www.misehotel.com` to `misehotel.com`.
+- **Editing the blog:** `/keystatic` isn't part of this build. Run it locally (`pnpm dev`) or edit `content/` on GitHub.
+- **Try it locally:** `pnpm build:cloudflare`, then `pnpm preview:cloudflare`.
+
+Files named `*.server.ts` or `*.server.tsx` need a server and are left out of the Cloudflare build.
+
 ## Deploying to Vercel
 
 1. **Import.**

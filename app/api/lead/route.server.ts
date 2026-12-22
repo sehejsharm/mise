@@ -5,7 +5,6 @@
  * instead of silently dropping the lead; LEAD_DRY_RUN=1 accepts without sending
  * (local testing and CI only).
  */
-import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
 
@@ -88,27 +87,27 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
+    return Response.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
 
   const parsed = Lead.safeParse(body);
   if (!parsed.success) {
     const fields: Record<string, string> = {};
     for (const issue of parsed.error.issues) fields[String(issue.path[0] ?? "form")] ??= issue.message;
-    return NextResponse.json({ ok: false, error: "Please check the highlighted fields.", fields }, { status: 422 });
+    return Response.json({ ok: false, error: "Please check the highlighted fields.", fields }, { status: 422 });
   }
   const lead = parsed.data;
 
   // Bots: filled honeypot or an inhumanly fast submission. Accept silently.
   if (lead.company_website || (typeof lead.elapsedMs === "number" && lead.elapsedMs < 1500)) {
-    return NextResponse.json({ ok: true });
+    return Response.json({ ok: true });
   }
 
   // Only well-formed, human-looking submissions count towards the limit, so a
   // visitor correcting validation errors is never locked out.
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
   if (rateLimited(ip)) {
-    return NextResponse.json({ ok: false, error: "Too many submissions. Please try again in a few minutes." }, { status: 429 });
+    return Response.json({ ok: false, error: "Too many submissions. Please try again in a few minutes." }, { status: 429 });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -120,10 +119,10 @@ export async function POST(request: Request) {
   if (!apiKey) {
     if (process.env.LEAD_DRY_RUN === "1" || process.env.NODE_ENV !== "production") {
       console.info("[lead:dry-run]", lead.type, lead.email);
-      return NextResponse.json({ ok: true, dryRun: true });
+      return Response.json({ ok: true, dryRun: true });
     }
     console.error("[lead] RESEND_API_KEY is not set; refusing to drop the lead silently.");
-    return NextResponse.json({ ok: false, error: fallback }, { status: 503 });
+    return Response.json({ ok: false, error: fallback }, { status: 503 });
   }
 
   const { subject, html } = render(lead);
@@ -140,7 +139,7 @@ export async function POST(request: Request) {
     if (error) throw new Error(error.message);
   } catch (error) {
     console.error("[lead] send failed", error);
-    return NextResponse.json({ ok: false, error: fallback }, { status: 502 });
+    return Response.json({ ok: false, error: fallback }, { status: 502 });
   }
-  return NextResponse.json({ ok: true });
+  return Response.json({ ok: true });
 }

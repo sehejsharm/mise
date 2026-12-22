@@ -2,7 +2,7 @@
   "name": "misehotel",
   "version": "1.0.0",
   "private": true,
-  "description": "misehotel.com \u2014 the marketing site for Mise, the service execution platform for hotels.",
+  "description": "misehotel.com — the marketing site for Mise, the service execution platform for hotels.",
   "packageManager": "pnpm@10.33.0",
   "engines": {
     "node": ">=20.9"
@@ -12,6 +12,8 @@
     "build": "next build",
     "postbuild": "node scripts/copy-lint.mjs && node scripts/copy-audit.ts && node scripts/check-images.mjs && node scripts/indexnow.mjs",
     "start": "next start",
+    "build:cloudflare": "node cloudflare/build.mjs",
+    "preview:cloudflare": "wrangler dev",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
@@ -65,6 +67,7 @@
     "schema-dts": "2.0.0",
     "sharp": "0.35.5",
     "tailwindcss": "4.3.3",
-    "typescript": "^5.7"
+    "typescript": "^5.7",
+    "wrangler": "4.160.1"
   }
 }
