@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/page/PageHero";
 import { FinalCta, JsonLd } from "@/components/ui/blocks";
 import { sitemapMeta as meta } from "@/content/meta";
+import { landingPages } from "@/content/landing-pages";
 import { getAllPosts } from "@/lib/blog";
 import { staticRoutes } from "@/lib/routes";
 import { baseNodes, breadcrumbNode, webPageNode } from "@/lib/schema";
@@ -22,6 +23,7 @@ const GROUPS: [string, string][] = [
   ["geo", "Regions"],
   ["tools", "Tools"],
   ["glossary", "Glossary"],
+  ["landing", "Hotel software"],
   ["company", "Company"],
   ["blog", "Blog"],
   ["conversion", "Get in touch"],
@@ -48,7 +50,12 @@ export default async function SitemapPage() {
         <div className="container-page grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {GROUPS.map(([group, heading]) => {
             const items = routes.filter((r) => r.group === group);
-            const blogItems = group === "blog" ? posts.map((p) => ({ path: `/blog/${p.slug}`, h1: p.title })) : [];
+            const blogItems =
+              group === "blog"
+                ? posts.map((p) => ({ path: `/blog/${p.slug}`, h1: p.title }))
+                : group === "landing"
+                  ? landingPages.map((l) => ({ path: `/${l.slug}`, h1: l.keyword.charAt(0).toUpperCase() + l.keyword.slice(1) }))
+                  : [];
             if (!items.length && !blogItems.length) return null;
             return (
               <nav key={group} aria-labelledby={`sm-${group}`}>

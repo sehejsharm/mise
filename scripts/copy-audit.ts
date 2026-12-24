@@ -160,7 +160,7 @@ for (const { url, html } of pages) {
   // 6. SOP product naming. Mise is the service execution platform; it runs SOPs, it is not SOP software.
   const ld = doc.querySelectorAll('script[type="application/ld+json"]').map((n) => n.text).join(" ");
   const sopName = `${text} ${title} ${desc} ${ld}`.match(SOP_PRODUCT);
-  if (sopName && !LANDING_PATHS.includes(url)) problems.push(`SOP product naming "${sopName[0]}"`);
+  if (sopName && !LANDING_PATHS.includes(url) && url !== "/sitemap") problems.push(`SOP product naming "${sopName[0]}"`);
   const sops = count(text, /\bSOPs?\b/g);
   sopTotal += sops;
 
